@@ -1,9 +1,20 @@
-document.getElementById('apply-btn').addEventListener('click', function () {
-  var c = document.getElementById('color-input').value;
-  document.getElementById('box').style.backgroundColor = c;
-});
+document.addEventListener('DOMContentLoaded', function () {
+    var colorInput = document.getElementById('color-input');
+    var applyButton = document.getElementById('apply-btn');
+    var resetButton = document.getElementById('reset-btn');
+    var box = document.getElementById('box');
 
-document.getElementById('reset-btn').addEventListener('click', function () {
-    document.getElementById('color-input').value = '';
-    document.getElementById('box').style.backgroundColor = '#ddd';
+    if (!colorInput || !applyButton || !resetButton || !box) {
+        console.error('Homepage load error: required elements are missing.');
+        return;
+    }
+
+    applyButton.addEventListener('click', function () {
+        box.style.backgroundColor = colorInput.value;
+    });
+
+    resetButton.addEventListener('click', function () {
+        colorInput.value = '';
+        box.style.backgroundColor = '#ddd';
+    });
 });
